@@ -102,7 +102,7 @@ async def download_window(ib, connection, contract, start, end, required):
             minute = bar.date.astimezone(timezone.utc)
             if start <= minute < end:
                 t = minute.isoformat()
-                window_rows[t] = [t, bar.open, bar.high, bar.low, bar.close]
+                window_rows[t] = [t, float(bar.open), float(bar.high), float(bar.low), float(bar.close)]
         if required.issubset(window_rows):
             print(f"{end:%Y-%m-%d %H:%M} UTC : {len(window_rows)} bougies")
             return window_rows

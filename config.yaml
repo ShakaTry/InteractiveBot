@@ -12,8 +12,8 @@ dry_run: true
 
 ibkr:
   host: 127.0.0.1
-  port: 4002          # TWS papier = 7497, IB Gateway papier = 4002
-  client_id: 17
+  port: 7497          # TWS papier = 7497, IB Gateway papier = 4002
+  client_id: 23
   account_currency: EUR
 
 # HYPOTHÈSE : forex (pas de règle PDT, marché ouvert 24h/5j). Marché configurable.
@@ -23,7 +23,8 @@ market:
   bar_size: "5 mins"
   history: "2 D"           # 2 jours de bougies 5 min (résumées)
   # Pas de trading autour du rollover (vers 22h UTC) ni le vendredi soir
-  no_trade_utc: ["21:45-22:15"]
+  no_trade_utc: ["00:00-06:59", "17:00-23:59"]
+  rollover_ny: "16:45-17:15"
   friday_close_utc: "20:30"
 
 loop:
@@ -50,7 +51,7 @@ risk:
   max_trades_per_day: 10
   max_open_positions: 1
   max_leverage: 5                  # notionnel max = 5 x capital (la limite légale ESMA est 30x)
-  min_confidence: 0.65             # l'IA doit être sûre à 65 % au moins
+  min_confidence: 0.50             # l'IA doit être sûre à 65 % au moins
   min_stop_pips: 15
   max_stop_pips: 60
   min_reward_risk: 1.2             # take-profit >= 1,2 x stop
@@ -60,5 +61,5 @@ risk:
   sizing_capital_eur: 1000        # positions dimensionnées sur ce capital réel, même si le compte papier en a plus
 
 journal:
-  sqlite_path: data/journal.sqlite
+  sqlite_path: data/essai.sqlite
   log_file: data/bot.log
