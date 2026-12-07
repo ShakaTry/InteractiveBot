@@ -1,0 +1,16 @@
+# Environnement et caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Données locales (journaux, backtests, historiques, état du risque)
+data/
+results/
+*.sqlite
+*.sqlite-journal
+*.log
+# Secrets et fichiers d'arrêt
+.env
+*.env
+STOP.txt
+*.bak

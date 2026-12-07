@@ -1,0 +1,27 @@
+{
+  "decisions": {
+    "count": 97,
+    "sha256": "56781d49e30d17886b053f267d870d0c861146697a6d23e64261de6ca57c0662"
+  },
+  "orders": {
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "equity": {
+    "count": 97,
+    "sha256": "01e819f85e3a2c0133d9d5a2cc4f56bb7242c8e59c5add62361c99300923add3"
+  },
+  "events": {
+    "count": 2,
+    "sha256": "a37b8ee4802b31a423ae41d50f4f8c7fef3b9417728288c14394b723ee11f675"
+  },
+  "api_costs": {
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "trades": {
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "net_eur": 0.0
+}
