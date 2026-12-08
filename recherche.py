@@ -75,11 +75,12 @@ class Market:
         self.mt = [b.t for b in minutes]
         self.h = to_hours(minutes)
         self.atr = atr(self.h)
+        self.bar = timedelta(hours=1)
 
     def outcome(self, i: int, side: int, stop: float, target: float, max_hours: int = 48):
         """Trade ouvert à la clôture de l'heure i. Renvoie (R brut, heure de sortie)."""
         entry = self.h[i].c
-        start = self.h[i].t + timedelta(hours=1)
+        start = self.h[i].t + self.bar
         end = start + timedelta(hours=max_hours)
         k = bisect.bisect_left(self.mt, start)
         while k < len(self.m) and self.mt[k] < end:
