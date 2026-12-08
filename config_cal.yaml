@@ -1,0 +1,67 @@
+# ============================================================
+#  Configuration du bot. Copiez ce fichier en config.yaml.
+# ============================================================
+
+# sim   = tout est simulé (prix aléatoires, aucun appel IBKR) : pour tester l'installation
+# paper = compte PAPIER Interactive Brokers (argent fictif)   <- mode recommandé
+# live  = compte RÉEL. BLOQUÉ dans ce prototype tant que Raoul ne l'a pas validé.
+mode: paper
+
+# Si true : le bot réfléchit et journalise, mais n'envoie AUCUN ordre.
+dry_run: true
+
+ibkr:
+  host: 127.0.0.1
+  port: 7497          # TWS papier = 7497, IB Gateway papier = 4002
+  client_id: 23
+  account_currency: EUR
+
+# HYPOTHÈSE : forex (pas de règle PDT, marché ouvert 24h/5j). Marché configurable.
+market:
+  type: forex
+  symbols: [EURUSD]       # ex. [EURUSD, GBPUSD, USDJPY]
+  bar_size: "1 hour"
+  history: "10 D"           # 2 jours de bougies 5 min (résumées)
+  # Pas de trading autour du rollover (vers 22h UTC) ni le vendredi soir
+  no_trade_utc: []
+  rollover_ny: null
+  friday_close_utc: "20:30"
+  calendar_file: data/calendar.json
+
+loop:
+  decision_interval_seconds: 3600   # 1 décision toutes les 15 min par symbole
+  max_holding_minutes: 2880          # position fermée d'office au-delà
+
+ai:
+  provider: anthropic
+  model: claude-opus-5-5
+  effort: low                       # low | medium | high : plus haut = plus cher et plus lent
+  max_tokens: 4000
+  # Prix en $ par million de tokens (à vérifier sur la page tarifs Anthropic)
+  price_input_per_mtok: 4.0
+  price_output_per_mtok: 20.0
+  price_cache_read_per_mtok: 0.20
+  monthly_budget_usd: 80            # le bot arrête d'appeler l'IA au-delà
+  daily_budget_usd: 4
+
+risk:
+  risk_per_trade_pct: 1.0          # perte max par trade, frais compris = 1 % du capital (10 EUR sur 1000)
+  round_trip_fee_eur: 2.5          # frais estimés d'un aller-retour, inclus dans la perte max par trade
+  max_drawdown_pct: 10             # -10 % depuis le plus haut => tout est fermé, réactivation : run_bot.py --reactiver-perte-globale
+  max_daily_loss_pct: 2.0          # -2 % sur la journée => tout est fermé et le bot s'arrête
+  max_trades_per_day: 10
+  max_open_positions: 1
+  max_leverage: 5                  # notionnel max = 5 x capital (la limite légale ESMA est 30x)
+  min_confidence: 0.50             # l'IA doit être sûre à 65 % au moins
+  min_stop_pips: 15
+  max_stop_pips: 60
+  min_reward_risk: 1.2             # take-profit >= 1,2 x stop
+  max_spread_pips: 1.5
+  entry_slippage_pips: 0.5         # ordre d'entrée limite = prix + 0,5 pip max
+  kill_switch_file: STOP.txt       # créez ce fichier pour tout fermer et arrêter le bot
+  sizing_capital_eur: 5000
+  atr_stop_mult: 1.5        # positions dimensionnées sur ce capital réel, même si le compte papier en a plus
+
+journal:
+  sqlite_path: data/essai_cal.sqlite
+  log_file: data/bot.log

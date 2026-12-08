@@ -578,6 +578,10 @@ class Engine:
             log.warning("%s : historique insuffisant", symbol)
             return
         market = summarize(symbol, bars, bid, ask, pip, self.cfg.market.bar_size)
+        cal = getattr(self.cfg.market, "calendar_file", None)
+        if cal:
+            from .calendar import context as calendar_context
+            market["economic_calendar"] = calendar_context(cal, now)
         position = {"units": units, "minutes_held": round((now - self.opened_at[symbol]).total_seconds() / 60) if symbol in self.opened_at else 0}
 
         if not units and (is_breakout or isinstance(inner, ClaudeDecider)):
@@ -586,7 +590,14 @@ class Engine:
             # à toute ouverture, et le plan relit de toute façon ses propres données après la décision.
             try:
                 preview = await self._order_prices(symbol, bid, ask, pip)
-                market["trade_terms"] = self.risk.opening_terms(acct, BASELINE_STOP_PIPS, **preview)
+                rc = self.cfg.risk
+                atr_mult = getattr(rc, "atr_stop_mult", None)
+                if atr_mult and market.get("atr14_pips"):
+                    # Essai : stop de référence calé sur la volatilité (ATR14 x multiple), borné.
+                    ref_stop = float(min(rc.max_stop_pips, max(rc.min_stop_pips, round(atr_mult * market["atr14_pips"]))))
+                else:
+                    ref_stop = BASELINE_STOP_PIPS
+                market["trade_terms"] = self.risk.opening_terms(acct, ref_stop, **preview)
             except Exception as e:
                 log.warning("%s : conditions d'ouverture indisponibles pour l'aperçu (%s)", symbol, e)
         if is_breakout:

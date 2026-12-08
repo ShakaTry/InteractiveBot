@@ -42,7 +42,7 @@ DECISION_SCHEMA = {
     "additionalProperties": False,
 }
 
-SYSTEM_PROMPT = """Tu es le moteur de décision d'un bot de trading forex intraday (horizon : de quelques minutes à quelques heures).
+SYSTEM_PROMPT = """Tu es le moteur de décision d'un bot de trading forex intraday (horizon : de quelques heures à deux jours).
 On t'envoie un résumé du marché (prix, mouvements récents en pips, indicateurs, 30 dernières bougies clôturées ; bar_size donne leur durée)
 et l'état de la position actuelle sur ce symbole.
 Les champs sma20_minus_price_pips et sma60_minus_price_pips valent « moyenne mobile moins dernier prix » en pips.
@@ -68,6 +68,10 @@ Réponds HOLD si le minimum est null, si le stop de référence est inadapté ou
 justifier cet objectif. Le gain net à l'objectif doit toujours atteindre au moins
 min_net_reward_risk fois la perte au stop, tous deux frais compris. Préfère ATTENDRE (HOLD) si le
 signal, le budget ou le gain net ne permettent pas ce trade. N'augmente pas la confiance pour franchir le seuil.
+Si market.economic_calendar est présent : recent_releases liste les chiffres économiques publiés ces 72 dernières heures
+(actual = chiffre publié, previous = chiffre précédent ; il n'y a pas de prévision d'analystes, donc pas de surprise
+connue), upcoming_releases les publications prévues dans les 48 prochaines heures (le prix peut bouger fortement à ce moment).
+Utilise-les pour juger la direction et le risque d'un trade, sans inventer de chiffres.
 reasoning : une ou deux phrases en français."""
 
 

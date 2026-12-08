@@ -130,6 +130,7 @@ def last_days(bars, days: float, bar_minutes: int, warmup: int = 120):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="config.yaml")
+    ap.add_argument("--start-equity", type=float, default=1000.0, help="capital de départ simulé en EUR")
     ap.add_argument("--csv", required=True)
     ap.add_argument("--acquired-at", metavar="ISO8601",
                     help="heure d'acquisition du CSV avec fuseau (défaut : fichier <csv>.meta.json si son empreinte "
@@ -215,7 +216,8 @@ def main():
         bars, first = last_days(bars, args.days, bm)
         trade_from = first
     broker = ReplayBroker(cfg, bars, spread_pips=args.spread, fee_eur=args.fee, bar_minutes=bm,
-                          source_minutes=minutes, trade_from=trade_from)
+                          source_minutes=minutes, trade_from=trade_from,
+                          start_equity=args.start_equity)
     if broker.partial_bars:
         print(f"ATTENTION : {len(broker.partial_bars)} bougie(s) de {bm} min incomplète(s) (minutes manquantes), "
               f"ex. {broker.partial_bars[0]}")

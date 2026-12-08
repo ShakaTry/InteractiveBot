@@ -24,6 +24,7 @@ class MarketCfg(BaseModel):
     history: str = "7200 S"
     no_trade_utc: list[str] = []
     friday_close_utc: str = "20:30"
+    calendar_file: str | None = None  # essai : calendrier économique (construire_calendrier.py)
     # Rollover forex à 17h New York (21h UTC en été, 22h UTC en hiver). None = désactivé.
     rollover_ny: str | None = "16:45-17:15"
 
@@ -69,6 +70,7 @@ class RiskCfg(BaseModel):
     entry_slippage_pips: float = 0.5
     kill_switch_file: str = "STOP.txt"
     sizing_capital_eur: float | None = 1000
+    atr_stop_mult: float | None = None  # essai : stop de référence = ATR14 x ce multiple
     # Frais estimés d'un aller-retour (commissions IBKR), comptés dans la perte au stop.
     round_trip_fee_eur: float = Field(3.8, ge=0)
     # Glissement supposé à l'exécution du stop (0 = non modélisé), compté dans la perte au stop.
